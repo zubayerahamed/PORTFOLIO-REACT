@@ -1,10 +1,14 @@
 import {
+  BarChart3,
+  Boxes,
   Building2,
   Check,
   ChefHat,
+  ExternalLink,
   LayoutGrid,
   Monitor,
   Smartphone,
+  Sparkles,
   UtensilsCrossed,
   Wallet,
   WifiOff,
@@ -21,6 +25,9 @@ const icons: Record<string, LucideIcon> = {
   menu: UtensilsCrossed,
   payment: Wallet,
   scale: Building2,
+  ai: Sparkles,
+  stock: Boxes,
+  reports: BarChart3,
 };
 
 type Device = 'desktop' | 'mobile';
@@ -57,8 +64,8 @@ export default function Flagship() {
         <div className="lg:col-span-5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 py-1.5 pl-3 pr-3.5 text-xs font-semibold">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber" />
-              In development
+              <span className="h-1.5 w-1.5 rounded-full bg-spring-bright" />
+              {flagship.status}
             </span>
             <span className="rounded-full bg-spring-bright/15 px-3 py-1.5 text-xs font-semibold text-spring-bright">
               Flagship product
@@ -87,6 +94,22 @@ export default function Flagship() {
               Mobile screens
             </button>
           </div>
+
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2" aria-label="Get Karbar24 POS">
+            {flagship.links.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 underline-offset-4 transition-colors hover:text-spring-bright hover:underline"
+                >
+                  {l.label}
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Desktop window with the phone app overlapping its corner */}

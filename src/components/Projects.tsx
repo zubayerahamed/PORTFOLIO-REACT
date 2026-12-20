@@ -45,7 +45,7 @@ export default function Projects() {
       <div className="page">
         <SectionHeader
           title="Selected work"
-          intro="Led by Karbar24, the restaurant POS platform I'm building now, alongside ERP platforms, logistics software and product websites. Open any project to browse its screenshots."
+          intro="Led by Karbar24 POS, my restaurant point-of-sale platform now live on Google Play and the Microsoft Store, alongside ERP and e-commerce platforms, logistics software and product websites. Open any project to browse its screenshots."
         />
 
         <Flagship />

@@ -96,7 +96,8 @@ export const skillGroups: SkillGroup[] = [
   {
     category: 'Frontend',
     skills: [
-      { name: 'Angular', logo: devicon('angularjs/angularjs-original.svg') },
+      { name: 'Angular', logo: devicon('angular/angular-original.svg') },
+      { name: 'TypeScript', logo: devicon('typescript/typescript-original.svg') },
       { name: 'HTML5', logo: devicon('html5/html5-original.svg') },
       { name: 'CSS3', logo: devicon('css3/css3-original.svg') },
       { name: 'Bootstrap', logo: devicon('bootstrap/bootstrap-original.svg') },
@@ -104,8 +105,13 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    category: 'Mobile',
-    skills: [{ name: 'Ionic', logo: devicon('ionic/ionic-original.svg') }],
+    category: 'Mobile & desktop',
+    skills: [
+      { name: 'Ionic', logo: devicon('ionic/ionic-original.svg') },
+      { name: 'Capacitor', logo: devicon('capacitor/capacitor-original.svg') },
+      { name: 'Electron', logo: devicon('electron/electron-original.svg') },
+      { name: 'Tauri', logo: devicon('tauri/tauri-original.svg') },
+    ],
   },
   {
     category: 'Databases',
@@ -113,6 +119,7 @@ export const skillGroups: SkillGroup[] = [
       { name: 'PostgreSQL', logo: devicon('postgresql/postgresql-original.svg') },
       { name: 'SQL Server', logo: devicon('microsoftsqlserver/microsoftsqlserver-plain.svg') },
       { name: 'MySQL', logo: devicon('mysql/mysql-original.svg') },
+      { name: 'SQLite', logo: devicon('sqlite/sqlite-original.svg') },
       { name: 'MongoDB', logo: devicon('mongodb/mongodb-original.svg') },
       { name: 'Redis', logo: devicon('redis/redis-original.svg') },
     ],
@@ -156,12 +163,18 @@ const themedShots = (folder: string, dark: number, light: number, ext = 'jpg'): 
   light: Array.from({ length: light }, (_, i) => `/projects/${folder}-light/${i + 1}.${ext}`),
 });
 
-// The product I'm building now, shown above the project grid. Screenshots follow the site theme.
+// My flagship product, shown above the project grid. Screenshots follow the site theme.
 export const flagship = {
   title: 'Karbar24 POS',
   tagline: 'Everything your restaurant counter needs.',
+  status: 'Live · v1.5.0',
   description:
-    'An offline-first point-of-sale platform for food businesses, from a single counter to multi-outlet franchises. It runs on Windows desktops and Android devices, keeps billing through internet outages, and grows into a cloud setup with waiter and kitchen apps.',
+    'An offline-first point-of-sale platform for food businesses, from a single counter to multi-outlet chains. Live on Google Play and the Microsoft Store, it runs on Windows desktops and Android devices, keeps billing through internet outages, links kitchen display and waiter apps over the shop\'s own network, and adds an optional Cloud for many branches.',
+  links: [
+    { label: 'karbar24.com', href: 'https://karbar24.com/' },
+    { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.zayaanit.karbar24.pos' },
+    { label: 'Microsoft Store', href: 'https://apps.microsoft.com/detail/9N2NWKQFZLDT' },
+  ],
   audience: ['Restaurants', 'Food courts', 'Cloud kitchens', 'Franchises', 'Small food businesses'],
   highlights: [
     {
@@ -172,7 +185,7 @@ export const flagship = {
     {
       icon: 'kitchen',
       title: 'Counter to kitchen',
-      body: 'Orders go straight to the kitchen as KOTs, with a kitchen display and a waiter app for taking orders at the table.',
+      body: 'Orders go straight to the kitchen as KOTs. The K24 Kitchen display and K24 Waiter apps connect to the counter over the shop\'s own network, no internet needed.',
     },
     {
       icon: 'tables',
@@ -192,17 +205,32 @@ export const flagship = {
     {
       icon: 'scale',
       title: 'Built to scale',
-      body: 'Multi-tenant: one account runs several businesses, each with multiple terminals, cash-counted shifts and its own reports.',
+      body: 'One account runs several businesses, each with multiple terminals and cash-counted shifts; the Cloud brings many branches into one admin panel.',
+    },
+    {
+      icon: 'ai',
+      title: 'Menu from a photo',
+      body: 'Snap the printed menu and AI turns it into categories, items and prices, ready to check and save.',
+    },
+    {
+      icon: 'stock',
+      title: 'Stock and recipes',
+      body: 'Recipe-based stock deduction, FIFO or moving-average costing, purchases, supplier payments, stock takes, wastage and transfers between outlets.',
+    },
+    {
+      icon: 'reports',
+      title: 'Reports you can trust',
+      body: 'Sales, profit and loss, and end-of-day summaries, backed by a tamper-evident audit log and role-based permissions for every action.',
     },
   ],
   engineering: [
-    'One Angular codebase shipped as a Windows desktop app (Electron) and an Android app (Ionic)',
-    'Offline-first local storage in SQLite, with a Spring Boot and PostgreSQL cloud back end',
-    'Multi-tenant architecture with multi-business, multi-terminal and multi-outlet support',
-    'Standalone editions from Lite to Ultra, and a Cloud edition with waiter app and kitchen display',
-    'Country-specific tax and regulations as plugins, keeping the core POS unchanged',
+    'One Angular codebase shipped as a Windows app (Electron, Microsoft Store) and an Android app (Capacitor, Google Play)',
+    'Offline-first SQLite on every device; each counter also runs a local hub (REST + WebSocket) for the kitchen and waiter apps',
+    'Optional Cloud on Spring Boot 4, Java 25 and PostgreSQL, with device push / pull sync across terminals and branches',
+    'Licences, plans and billing on karbar24.com (Angular SSR + Laravel), with signed offline licence leases',
+    'Standalone editions from Lite to Ultra, plus a Cloud edition for multi-branch businesses',
   ],
-  technologies: ['Angular', 'Ionic', 'Electron', 'Java', 'Spring Boot', 'SQLite', 'PostgreSQL'],
+  technologies: ['Angular', 'Ionic', 'Capacitor', 'Electron', 'Java', 'Spring Boot', 'SQLite', 'PostgreSQL', 'Laravel'],
   desktop: themedShots('KARBAR24/desktop', 13, 13),
   mobile: themedShots('KARBAR24/mobile', 11, 13),
   desktopCaptions: [
@@ -252,15 +280,26 @@ export const projects: Project[] = [
   {
     id: 'money-manager-app',
     title: 'Money Manager App',
-    kind: 'Cross-platform mobile app',
+    kind: 'Android, Windows & web app',
     description:
-      'Personal finance app for tracking income, expenses, budgets, goals, shopping and habits, with reports and visual analytics.',
+      'Personal finance and life organiser: wallets, budgets, goals, trips with split bills, shopping lists, habits, a mess account and a credit book, in English and Bangla. Syncs online or works fully offline on the device.',
     cover: '/projects/MONEY-MANAGER-APP/1.png',
     screenshots: shots('MONEY-MANAGER-APP', 19),
-    githubUrl: 'https://github.com/zubayerahamed/MONEYIO-APP.git',
-    liveUrl: 'https://mm.zayaanit.com/',
-    technologies: ['Angular', 'Ionic', 'Capacitor'],
+    liveUrl: 'https://mm.karbar24.com/',
+    technologies: ['Angular', 'Ionic', 'Capacitor', 'Tauri', 'Laravel', 'MySQL'],
     status: 'Present',
+    featured: true,
+  },
+  {
+    id: 'k24-ecommerce',
+    title: 'K24 E-commerce',
+    kind: 'SaaS e-commerce platform',
+    description:
+      'Multi-tenant online-shop platform: sellers open their own shop, pick a storefront theme, and run orders, cash on delivery and couriers, stock, purchasing, marketing and 60+ reports from one admin panel.',
+    cover: '/projects/K24-ECOMMERCE/1.png',
+    screenshots: shots('K24-ECOMMERCE', 4),
+    technologies: ['Laravel', 'PHP', 'MySQL', 'Angular', 'Angular SSR', 'TypeScript'],
+    status: 'Upcoming',
     featured: true,
   },
   {
