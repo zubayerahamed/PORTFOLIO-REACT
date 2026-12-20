@@ -13,8 +13,8 @@ deploy or touch DNS without the command, plain-language replies).
   Skills, Experience, Flagship, Projects, Certifications, Gallery, Contact, Navigation, Footer); hooks in `src/hooks/`
   (active section, scroll lock, theme); date helpers in `src/lib/dates.ts`.
 - Images in `public/` (`certificates/`, `events/`, …).
-- `src/lib/supabase.ts` and `supabase/migrations/` are leftovers from an earlier Supabase-backed version: nothing
-  imports them and `@supabase/supabase-js` is not installed. Don't wire Supabase back in without the owner's word.
+- No backend: the old Supabase version was removed 2026-12-20 (its files are in git history). Don't add a database or
+  Supabase back without the owner's word.
 - Design bar: beautiful, production-worthy, not cookie-cutter; keep light / dark themes working.
 
 ## Commands
